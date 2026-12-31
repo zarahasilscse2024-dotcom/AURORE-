@@ -1,0 +1,46 @@
+﻿AURORE - Quick Start for Friends
+================================
+
+IMPORTANT: This package does NOT contain anyone's API key. That's on purpose!
+
+STEP 0 (IMPORTANT - DO THIS FIRST!):
+- Extract this ZIP completely ("Extract All" in Windows).
+- In VS Code click: File -> Open Folder... and select the extracted folder.
+- Make sure you select the folder where package.json is DIRECTLY inside it
+  (NOT your Desktop, NOT your user folder C:\Users\..., and NOT an outer wrapper folder).
+- Open VS Code's terminal (Terminal -> New Terminal, or Ctrl + ) and run:
+      dir
+  You MUST see "package.json" and ".env.example" listed in the output before continuing!
+
+STEP 1 - Install dependencies (run inside that folder):
+   npm install
+
+STEP 2 - Create your own .env file from the template:
+   Windows PowerShell:  Copy-Item .env.example .env
+   Mac / Linux:         cp .env.example .env
+
+STEP 3 - Get YOUR OWN free Gemini API key from Google AI Studio:
+   https://aistudio.google.com/apikey
+   Open the new .env file in VS Code and set:
+   GEMINI_API_KEY=paste_your_own_key_here
+   GEMINI_MODEL=gemini-3.5-flash-lite
+   PORT=3001
+   (Save .env. Never put a real key in .env.example!)
+
+STEP 4 - Build and run:
+   npm run build
+   npm start
+   Then open http://localhost:3001 in your browser.
+   (For live coding with auto-reload, run: npm run dev)
+
+STEP 5 - To push to YOUR OWN GitHub repository:
+   - Create an empty repository on github.com (do not tick "Add README").
+   - In this same folder run:
+       git init -b main
+       git add .
+       git status
+     CHECK: .env must NOT appear in "git status"! It is protected by .gitignore.
+   - Then run:
+       git commit -m "Initial commit"
+       git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+       git push -u origin main
